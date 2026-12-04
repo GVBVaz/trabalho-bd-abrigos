@@ -1,0 +1,19 @@
+# Credenciais / segredos (NUNCA versionar a connection string do Neon)
+.env
+.env.*
+*.env
+secrets*
+*.pgpass
+credentials*
+
+# Artefatos locais de teste
+.tmp/
+.m2/
+libs/
+*.log
+
+# Sistema operacional / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
