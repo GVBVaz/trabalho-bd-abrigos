@@ -22,13 +22,13 @@
 -- =============================================================================
 -- [MODULO GABRIEL] Abrigo  (6 tuplas - cidades/bairros/UF distintos)
 -- =============================================================================
-INSERT INTO Abrigo (CNPJ, Nome, Cidade, Bairro, UF, CEP, Logradouro, Numero, Complemento) VALUES
-('12345678000101', 'Abrigo Patas Felizes',        'Sao Jose dos Campos', 'Centro',        'SP', '12210010', 'Rua das Flores',        '120',  'Galpao A'),
-('23456789000102', 'Lar Temporario Amigo Fiel',   'Sao Paulo',           'Vila Mariana',  'SP', '04101000', 'Avenida Lins de Vasconcelos', '2200', NULL),
-('34567890000103', 'ONG Resgate Animal',          'Campinas',            'Cambui',        'SP', '13024000', 'Rua Coronel Quirino',   '88',   'Casa 2'),
-('45678901000104', 'Refugio Vida Pet',            'Rio de Janeiro',      'Tijuca',        'RJ', '20511000', 'Rua Conde de Bonfim',   '450',  NULL),
-('56789012000105', 'Associacao Focinhos Carentes','Belo Horizonte',      'Savassi',       'MG', '30140000', 'Rua Pernambuco',        '1000', 'Sala 3'),
-('67890123000106', 'Instituto Quatro Patas',      'Curitiba',            'Batel',         'PR', '80420000', 'Avenida do Batel',      '1500', 'Bloco B');
+INSERT INTO Abrigo (CNPJ, Nome, Cidade, Bairro, UF, CEP, Capacidade, Logradouro, Numero, Complemento) VALUES
+('12345678000101', 'Abrigo Patas Felizes',        'Sao Jose dos Campos', 'Centro',        'SP', '12210010',  80, 'Rua das Flores',        '120',  'Galpao A'),
+('23456789000102', 'Lar Temporario Amigo Fiel',   'Sao Paulo',           'Vila Mariana',  'SP', '04101000', 120, 'Avenida Lins de Vasconcelos', '2200', NULL),
+('34567890000103', 'ONG Resgate Animal',          'Campinas',            'Cambui',        'SP', '13024000',  50, 'Rua Coronel Quirino',   '88',   'Casa 2'),
+('45678901000104', 'Refugio Vida Pet',            'Rio de Janeiro',      'Tijuca',        'RJ', '20511000',  60, 'Rua Conde de Bonfim',   '450',  NULL),
+('56789012000105', 'Associacao Focinhos Carentes','Belo Horizonte',      'Savassi',       'MG', '30140000',  40, 'Rua Pernambuco',        '1000', 'Sala 3'),
+('67890123000106', 'Instituto Quatro Patas',      'Curitiba',            'Batel',         'PR', '80420000', 100, 'Avenida do Batel',      '1500', 'Bloco B');
 
 -- =============================================================================
 -- [MODULO GABRIEL] Voluntario  (10 tuplas - funcoes e disponibilidades variadas)

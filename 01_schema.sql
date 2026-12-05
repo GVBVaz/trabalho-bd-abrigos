@@ -46,11 +46,13 @@ CREATE TABLE Abrigo (
     Bairro        VARCHAR(80),
     UF            CHAR(2)      NOT NULL,
     CEP           CHAR(8),
+    Capacidade    INTEGER,
     Logradouro    VARCHAR(120),
     Numero        VARCHAR(10),
     Complemento   VARCHAR(60),
-    CONSTRAINT chk_abrigo_cnpj CHECK (CNPJ ~ '^[0-9]{14}$'),
-    CONSTRAINT chk_abrigo_uf   CHECK (UF ~ '^[A-Z]{2}$')
+    CONSTRAINT chk_abrigo_cnpj       CHECK (CNPJ ~ '^[0-9]{14}$'),
+    CONSTRAINT chk_abrigo_uf         CHECK (UF ~ '^[A-Z]{2}$'),
+    CONSTRAINT chk_abrigo_capacidade CHECK (Capacidade IS NULL OR Capacidade > 0)
 );
 
 -- -----------------------------------------------------------------------------
