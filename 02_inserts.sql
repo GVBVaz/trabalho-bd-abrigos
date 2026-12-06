@@ -47,13 +47,39 @@ INSERT INTO Voluntario (Nome, Funcao, Disponibilidade) VALUES
 
 -- =============================================================================
 -- [MODULO LETICIA] Adotante
--- -----------------------------------------------------------------------------
--- TODO (Leticia): inserir pelo menos ~10 adotantes completos, com cidades/UF
--- variadas e com/sem contato de referencia e telefone secundario.
--- Colunas: Nome, Email, Telefone_Principal, Telefone_Secundario,
---          Perfil_Rede_Social, Contato_Referencia_Nome, Contato_Referencia_Tel,
---          Cidade, Bairro, UF, CEP, Logradouro, Numero, Complemento
 -- =============================================================================
+INSERT INTO Adotante (Nome, Email, Telefone_Principal, Telefone_Secundario, Perfil_Rede_Social, Contato_Referencia_Nome,
+Contato_Referencia_Tel, Cidade, Bairro, UF, CEP, Logradouro, Numero, Complemento) VALUES
+('Larissa Moreira Campos', 'larissa.campos@example.com', '(12) 98101-0001', '(12) 3922-4410', '@larissa.campos',
+    'Paulo Campos', '(12) 98101-0010',
+    'Sao Jose dos Campos', 'Jardim Esplanada', 'SP', '12242010', 'Rua das Palmeiras', '350', 'Apto 42'),
+('Thiago Barbosa Neves', 'thiago.neves@example.com', '(11) 98102-0002', NULL, NULL,
+    NULL, NULL,
+    'Sao Paulo', 'Pinheiros', 'SP', '05422001', 'Rua dos Ipes', '1020', 'Apto 81'),
+('Renata Figueiredo Lopes', 'renata.lopes@example.com', '(19) 98103-0003', '(19) 3251-0003', '@renata.lopes',
+    'Carlos Lopes', '(19) 98103-0030',
+    'Campinas', 'Taquaral', 'SP', '13076011', 'Rua das Hortensias', '455', NULL),
+('Eduardo Vasques Silva', 'eduardo.silva@example.com', '(21) 98104-0004', '(21) 2547-0004', NULL,
+    'Marta Silva', '(21) 98104-0040',
+    'Rio de Janeiro', 'Copacabana', 'RJ', '22021001', 'Rua do Sol', '800', 'Apto 1203'),
+('Aline Cardoso Mattos', 'aline.mattos@example.com', '(31) 98105-0005', NULL, '@aline.mattos',
+    NULL, NULL,
+    'Belo Horizonte', 'Funcionarios', 'MG', '30140071', 'Rua dos Jacarandas', '620', 'Casa'),
+('Gustavo Ferraz Almeida', 'gustavo.almeida@example.com', '(41) 98106-0006', '(41) 3232-0006', NULL,
+    'Helena Ferraz', '(41) 98106-0060',
+    'Curitiba', 'Agua Verde', 'PR', '80620010', 'Avenida das Araucarias', '2100', 'Bloco A apto 12'),
+('Beatriz Santana Rocha', 'beatriz.rocha@example.com', '(71) 98107-0007', NULL, '@bia.santana',
+    'Joana Santana', '(71) 98107-0070',
+    'Salvador', 'Pituba', 'BA', '41810012', 'Rua dos Coqueiros', '95', 'Apto 302'),
+('Marcelo Tavares Junior', 'marcelo.tavares@example.com', '(51) 98108-0008', '(51) 3333-0008', NULL,
+    NULL, NULL,
+    'Porto Alegre', 'Moinhos de Vento', 'RS', '90570020', 'Rua das Figueiras', '210', NULL),
+('Tatiane Oliveira Brito', 'tatiane.oliveira@example.com', '(12) 98109-0009', NULL, '@tati.brito',
+    'Rogerio Brito', '(12) 98109-0090',
+    'Jacarei', 'Centro', 'SP', '12300100', 'Rua dos Cravos', '45', 'Casa 1'),
+('Leonardo Pacheco Souza', 'leonardo.souza@example.com', '(48) 98110-0010', NULL, '@leo.souza',
+    NULL, NULL,
+    'Florianopolis', 'Trindade', 'SC', '88036000', 'Rua das Gaivotas', '1500', 'Apto 504');
 
 
 -- =============================================================================
@@ -102,19 +128,43 @@ INSERT INTO Campanha_Castracao (Periodo_Inicio, Periodo_Fim, Meta_Atendimentos, 
 
 -- =============================================================================
 -- [MODULO LETICIA] Adocao  (depende de Adotante)
--- -----------------------------------------------------------------------------
--- TODO (Leticia): ~10 adocoes com status variados (Pendente, Aprovada,
--- Recusada, Cancelada). Aprovadas devem ter Data_Aprovacao e Termo_Assinado=TRUE.
 -- =============================================================================
+INSERT INTO Adocao (Data_Solicitacao, Data_Aprovacao, Status_Adocao, Termo_Assinado, ID_Adotante) VALUES
+('2026-02-24', '2026-03-05', 'Aprovada',  TRUE,   1),
+('2026-03-02', '2026-03-20', 'Aprovada',  TRUE,   9),
+('2026-03-20', '2026-04-10', 'Aprovada',  TRUE,   3),
+('2026-04-28', '2026-05-12', 'Aprovada',  TRUE,   2),
+('2026-05-08', '2026-06-02', 'Aprovada',  TRUE,   5),
+('2026-06-01', '2026-06-20', 'Aprovada',  TRUE,   6),
+('2026-08-03', '2026-08-20', 'Aprovada',  TRUE,   4), -- envolve 2 animais
+('2026-08-14', NULL,         'Cancelada', FALSE,  7),
+('2026-09-10', NULL,         'Recusada',  FALSE, 10),
+('2026-11-20', NULL,         'Pendente',  FALSE,  7), -- adotante 7 fez nova solicitacao apos cancelar a anterior
+('2026-11-28', NULL,         'Pendente',  FALSE,  8);
 
 
 -- =============================================================================
 -- [MODULO LETICIA] Animal  (depende de Abrigo e, opcionalmente, de Adocao)
--- -----------------------------------------------------------------------------
--- TODO (Leticia): ~15 animais variados (caes e gatos, portes/idades/sexos/status
--- diferentes). ID_Abrigo obrigatorio (1 a 6, ja criados por Gabriel).
--- ID_Adocao so para animais com status 'Adotado'; demais ficam NULL.
 -- =============================================================================
+INSERT INTO Animal (Local_de_Resgate, Especie, Raca, Idade, Porte, Sexo, Status, Data_de_Resgate, ID_Abrigo, ID_Adocao) VALUES
+('Rua das Acacias, Jardim Aquarius - Sao Jose dos Campos',  'Cachorro', 'SRD',               3, 'Medio',   'F', 'Adotado',       '2026-01-05', 1, 1),
+('Avenida Andromeda, Jardim Satelite - Sao Jose dos Campos','Cachorro', 'Pinscher',          2, 'Pequeno', 'M', 'Adotado',       '2026-01-10', 1, 2),
+('Praca Carlos Gomes, Centro - Campinas',                   'Gato',     'SRD',               1, 'Pequeno', 'F', 'Adotado',       '2026-01-28', 3, 3),
+('Rua Haddock Lobo, Tijuca - Rio de Janeiro',               'Gato',     'SRD',               2, 'Pequeno', 'M', 'Em tratamento', '2026-02-08', 4, NULL),
+('Marginal Pinheiros - Sao Paulo',                          'Cachorro', 'Labrador mestico',  4, 'Grande',  'M', 'Adotado',       '2026-02-20', 2, 4),
+('Rua Sergipe, Savassi - Belo Horizonte',                   'Gato',     'Siames',            1, 'Pequeno', 'M', 'Adotado',       '2026-03-05', 5, 5),
+('Avenida Sete de Setembro, Batel - Curitiba',              'Cachorro', 'SRD',               5, 'Medio',   'F', 'Adotado',       '2026-03-28', 6, 6),
+('Parque Santos Dumont - Sao Jose dos Campos',              'Cachorro', 'Beagle',            3, 'Medio',   'M', 'Disponivel',    '2026-04-10', 1, NULL),
+('Rua Barao de Jaguara, Centro - Campinas',                 'Cachorro', 'Poodle',            6, 'Pequeno', 'F', 'Disponivel',    '2026-05-02', 3, NULL),
+('Rua Marechal Deodoro, Centro - Curitiba',                 'Cachorro', 'SRD',               1, 'Medio',   'M', 'Disponivel',    '2026-05-12', 6, NULL),
+('Praca da Liberdade - Belo Horizonte',                     'Gato',     'Persa',             4, 'Pequeno', 'F', 'Disponivel',    '2026-06-10', 5, NULL),
+('Avenida Paulista, Bela Vista - Sao Paulo',                'Cachorro', 'Pastor Alemao',     5, 'Grande',  'M', 'Em tratamento', '2026-07-03', 2, NULL),
+('Rua Voluntarios da Patria, Botafogo - Rio de Janeiro',    'Gato',     'SRD',               0, 'Pequeno', 'M', 'Adotado',       '2026-07-15', 4, 7),
+('Rua Voluntarios da Patria, Botafogo - Rio de Janeiro',    'Gato',     'SRD',               0, 'Pequeno', 'F', 'Adotado',       '2026-07-15', 4, 7),
+('Estrada da Boiada, Barao Geraldo - Campinas',             'Cachorro', 'Golden Retriever',  7, 'Grande',  'M', 'Obito',         '2026-04-18', 3, NULL),
+('Rua Dom Pedro II, Vila Adyana - Sao Jose dos Campos',     'Cachorro', 'SRD',               0, 'Medio',   'F', 'Disponivel',    '2026-09-14', 1, NULL),
+('Rua da Bahia, Centro - Belo Horizonte',                   'Gato',     'Siames',            3, 'Pequeno', 'M', 'Disponivel',    '2026-08-09', 5, NULL),
+('Avenida Afonso Pena - Belo Horizonte',                    'Cachorro', 'SRD',               8, 'Pequeno', 'F', 'Disponivel',    '2026-10-02', 5, NULL);
 
 
 -- =============================================================================
