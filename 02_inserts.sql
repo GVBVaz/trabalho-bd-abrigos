@@ -59,28 +59,41 @@ INSERT INTO Voluntario (Nome, Funcao, Disponibilidade) VALUES
 -- =============================================================================
 -- [MODULO MARIA PAULA] Veterinario
 -- -----------------------------------------------------------------------------
--- TODO (Maria Paula): inserir ~5-6 veterinarios (Nome, CRMV unico).
--- =============================================================================
+INSERT INTO Veterinario (Nome, CRMV) VALUES
+('Dra. Camila Monteiro',   'CRMV-SP 34821'),
+('Dr. Rafael Albuquerque', 'CRMV-SP 41902'),
+('Dra. Beatriz Nogueira',  'CRMV-RJ 18450'),
+('Dr. Lucas Vasconcelos',  'CRMV-MG 22719'),
+('Dra. Fernanda Cavalcanti','CRMV-PR 15983'),
+('Dr. Thiago Siqueira',    'CRMV-SP 50114');
+
 
 
 -- =============================================================================
 -- [MODULO MARIA PAULA] Vacina
 -- -----------------------------------------------------------------------------
--- TODO (Maria Paula): inserir ~8-10 vacinas (Nome_Vacina, Tipo_Vacina).
--- Ex.: Antirrabica, V8/V10, Triplice felina, Giardia, Gripe canina...
--- =============================================================================
+INSERT INTO Vacina (Nome_Vacina, Tipo_Vacina) VALUES
+('Antirrabica',             'Viral Inativada'),
+('V10 Polivalente',         'Viral Atenuada/Inativada'),
+('V8 Polivalente',          'Viral Atenuada/Inativada'),
+('Triplice Felina (V3)',    'Viral Atenuada'),
+('Quadrupla Felina (V4)',   'Viral/Bacteriana'),
+('Quintupla Felina (V5)',   'Viral/Bacteriana (inclui FeLV)'),
+('Giardiavax',              'Protozoario Inativado'),
+('Tosse dos Canis (Gripe)', 'Bacteriana/Viral'),
+('Leishmaniose Canina',     'Recombinante'),
+('Parvovirose Puppy',       'Viral Atenuada');
 
 
 -- =============================================================================
 -- [MODULO MARIA PAULA] Campanha_Castracao
 -- -----------------------------------------------------------------------------
--- TODO (Maria Paula): inserir ~4-5 campanhas (Periodo_Inicio, Periodo_Fim,
--- Meta_Atendimentos, Parceiros_Envolvidos). Periodo_Fim >= Periodo_Inicio.
---
--- ATENCAO: a tabela Doacao_Financeira (modulo Gabriel) tem FK para Campanha.
--- Os INSERTs de doacao abaixo referenciam ID_Campanha de 1 a 4. Garantir que
--- existam pelo menos 4 campanhas, OU ajustar os ID_Campanha nas doacoes.
--- =============================================================================
+INSERT INTO Campanha_Castracao (Periodo_Inicio, Periodo_Fim, Meta_Atendimentos, Parceiros_Envolvidos) VALUES
+('2026-02-01', '2026-02-28', 120, 'Prefeitura de SJC e Pet Shop Amigo'),
+('2026-03-01', '2026-03-31', 150, 'Empresa VerdeVida e Faculdade de Veterinaria'),
+('2026-04-15', '2026-05-15',  80, 'Clinica VetSaude'),
+('2026-05-10', '2026-06-10', 200, 'Grupo Solidario BH e Zoonoses Municipal'),
+('2026-07-01', '2026-07-31', 100, 'Instituto Quatro Patas e Conselho Regional');
 
 
 -- #############################################################################
@@ -145,22 +158,50 @@ INSERT INTO Doacao_Financeira (Nome_Doador, Valor, Data_Doacao, Destinacao, ID_A
 
 -- =============================================================================
 -- [MODULO MARIA PAULA] Consulta  (depende de Animal e Veterinario)
--- -----------------------------------------------------------------------------
--- TODO (Maria Paula): ~10 consultas clinicas.
 -- =============================================================================
+INSERT INTO Consulta (Data_Consulta, Diagnostico, Procedimentos_Realizados, ID_Animal, ID_Veterinario) VALUES
+('2026-01-12', 'Desidratacao leve e desnutricao',       'Fluidoterapia e suplementacao vitaminica', 1, 1),
+('2026-01-20', 'Otite bilateral externa',               'Limpeza otologica e prescricao de gotas',  2, 1),
+('2026-02-05', 'Animal saudavel - avaliacao de rotina', 'Exame clinico geral e vermifugacao',     3, 2),
+('2026-02-14', 'Dermatite alergica a picada de pulga',  'Aplicacao de antipulgas e corticoide',   4, 3),
+('2026-03-02', 'Fratura simples em membro posterior',   'Radiografia e imobilizacao com tala',    5, 2),
+('2026-03-19', 'Conjuntivite bacteriana',               'Higienizacao ocular e colirio antibiotico',6, 4),
+('2026-04-08', 'Gastroenterite aguda',                  'Medicacao antiemetica e dieta leve',     7, 5),
+('2026-04-25', 'Check-up pre-adocao',                   'Hemograma completo e teste FIV/FeLV',    8, 1),
+('2026-05-11', 'Infestacao por carrapatos',             'Administracao de isoxazolina oral',      9, 6),
+('2026-06-03', 'Animal saudavel - liberado para adocao','Exame fisico e microchipagem',          10, 2);
 
 
 -- =============================================================================
 -- [MODULO MARIA PAULA] Aplicacao_Vacina  (depende de Animal e Vacina)
 -- -----------------------------------------------------------------------------
--- TODO (Maria Paula): ~12 aplicacoes; variar Reforco_Pendente (TRUE/FALSE).
--- =============================================================================
+INSERT INTO Aplicacao_Vacina (ID_Animal, ID_Vacina, Data_Aplicacao, Reforco_Pendente) VALUES
+(1,  1, '2026-01-15', FALSE),
+(1,  2, '2026-01-15', TRUE),
+(2,  1, '2026-01-25', FALSE),
+(2,  3, '2026-02-10', FALSE),
+(3,  4, '2026-02-06', TRUE),
+(4,  5, '2026-02-20', FALSE),
+(5,  1, '2026-03-10', FALSE),
+(6,  6, '2026-03-25', TRUE),
+(7,  7, '2026-04-12', TRUE),
+(8,  8, '2026-04-28', FALSE),
+(9,  2, '2026-05-15', TRUE),
+(10, 1, '2026-06-05', FALSE);
 
 
 -- =============================================================================
 -- [MODULO MARIA PAULA] Procedimento_Castracao
 --   (depende de Animal, Veterinario e, opcionalmente, Campanha_Castracao)
 -- -----------------------------------------------------------------------------
--- TODO (Maria Paula): ~8-10 procedimentos; status variados; alguns vinculados
--- a campanha, outros avulsos (ID_Campanha NULL).
--- =============================================================================
+INSERT INTO Procedimento_Castracao (Data_Procedimento, Status, Peso_Pre_Cirurgico, Observacoes, ID_Animal, ID_Veterinario, ID_Campanha) VALUES
+('2026-02-10', 'Realizada', 14.50, 'Cirurgia sem intercorrencias',             1,  1, 1),
+('2026-02-18', 'Realizada',  8.20, 'Recuperacao rapida pos-anestesia',         2,  2, 1),
+('2026-03-08', 'Realizada',  4.10, 'Gata jovem, pontos absorviveis',           3,  1, 2),
+('2026-03-22', 'Cancelada', 19.00, 'Animal apresentou febre no dia',           4,  3, 2),
+('2026-04-20', 'Realizada', 22.30, 'Castracao via campanha parceira',          5,  6, 3),
+('2026-05-02', 'Realizada',  3.80, 'Procedimento avulso fora de campanha',     6,  4, NULL),
+('2026-05-18', 'Realizada', 11.40, 'Atendimento dentro da meta de maio',       7,  5, 4),
+('2026-06-01', 'Agendada',  16.00, 'Jejum de 12h orientado ao abrigo',         8,  2, 4),
+('2026-06-15', 'Agendada',   5.50, 'Castracao avulsa aguardando exame',        9,  1, NULL),
+('2026-07-10', 'Agendada',  12.80, 'Inscrito na campanha de julho',           10,  6, 5);

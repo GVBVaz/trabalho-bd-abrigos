@@ -91,19 +91,53 @@ ORDER BY d.Valor DESC;
 -- -----------------------------------------------------------------------------
 
 -- -----------------------------------------------------------------------------
--- [MARIA PAULA] Q08 - basica com JOIN (ex.: consultas com animal e veterinario).
--- TODO (Maria Paula)
+-- [MARIA PAULA] Q08 - Lista todas as consultas realizadas, mostrando a data,
+-- o diagnostico, a especie/raca do animal e o nome/CRMV do veterinario.
 -- -----------------------------------------------------------------------------
+SELECT c.ID_Consulta,
+       c.Data_Consulta,
+       a.Especie,
+       a.Raca,
+       c.Diagnostico,
+       v.Nome AS Veterinario,
+       v.CRMV
+FROM Consulta c
+JOIN Animal      a ON a.ID_Animal      = c.ID_Animal
+JOIN Veterinario v ON v.ID_Veterinario = c.ID_Veterinario
+ORDER BY c.Data_Consulta;
 
 -- -----------------------------------------------------------------------------
--- [MARIA PAULA] Q09 - basica com JOIN (ex.: vacinas aplicadas por animal).
--- TODO (Maria Paula)
+-- [MARIA PAULA] Q09 - Lista as vacinas aplicadas em cada animal, indicando
+-- quais ainda possuem reforco pendente.
 -- -----------------------------------------------------------------------------
+SELECT a.ID_Animal,
+       a.Especie,
+       a.Raca,
+       vac.Nome_Vacina,
+       vac.Tipo_Vacina,
+       av.Data_Aplicacao,
+       av.Reforco_Pendente
+FROM Aplicacao_Vacina av
+JOIN Animal a   ON a.ID_Animal   = av.ID_Animal
+JOIN Vacina vac ON vac.ID_Vacina = av.ID_Vacina
+ORDER BY av.Data_Aplicacao DESC;
 
 -- -----------------------------------------------------------------------------
--- [MARIA PAULA] Q10 - basica com JOIN (ex.: castracoes com veterinario e campanha).
--- TODO (Maria Paula)
+-- [MARIA PAULA] Q10 - Lista os procedimentos de castracao vinculados a uma
+-- campanha, exibindo o animal, o veterinario responsavel e os parceiros.
 -- -----------------------------------------------------------------------------
+SELECT pc.ID_Castracao,
+       pc.Data_Procedimento,
+       pc.Status,
+       a.Especie,
+       v.Nome AS Veterinario,
+       cc.ID_Campanha,
+       cc.Parceiros_Envolvidos
+FROM Procedimento_Castracao pc
+JOIN Animal             a  ON a.ID_Animal      = pc.ID_Animal
+JOIN Veterinario        v  ON v.ID_Veterinario = pc.ID_Veterinario
+JOIN Campanha_Castracao cc ON cc.ID_Campanha   = pc.ID_Campanha
+ORDER BY pc.Data_Procedimento;
 
 
 -- #############################################################################
@@ -131,10 +165,18 @@ ORDER BY Total_Arrecadado DESC;
 -- -----------------------------------------------------------------------------
 
 -- -----------------------------------------------------------------------------
--- [MARIA PAULA] Q13 - RIGHT JOIN (ex.: todas as vacinas e quantas vezes foram
--- aplicadas, inclusive vacinas nunca aplicadas).
--- TODO (Maria Paula)
+-- [MARIA PAULA] Q13 - Lista todas as vacinas cadastradas e quantas vezes cada
+-- uma foi aplicada, INCLUSIVE as vacinas que nunca foram aplicadas (total 0).
+-- Usa RIGHT JOIN para manter todas as vacinas da tabela da direita.
 -- -----------------------------------------------------------------------------
+SELECT vac.ID_Vacina,
+       vac.Nome_Vacina,
+       vac.Tipo_Vacina,
+       COUNT(av.ID_Animal) AS Qtd_Aplicacoes
+FROM Aplicacao_Vacina av
+RIGHT JOIN Vacina vac ON vac.ID_Vacina = av.ID_Vacina
+GROUP BY vac.ID_Vacina, vac.Nome_Vacina, vac.Tipo_Vacina
+ORDER BY Qtd_Aplicacoes DESC, vac.Nome_Vacina;
 
 
 -- #############################################################################
@@ -169,16 +211,33 @@ ORDER BY Total_Arrecadado DESC;
 -- -----------------------------------------------------------------------------
 
 -- -----------------------------------------------------------------------------
--- [MARIA PAULA] Q17 - agregacao (ex.: total de procedimentos por campanha
--- comparado a meta) - GROUP BY + HAVING + ORDER BY.
--- TODO (Maria Paula)
+-- [MARIA PAULA] Q17 - Compara o total de procedimentos de castracao vinculados
+-- a cada campanha com a meta de atendimentos, filtrando campanhas que tiveram
+-- pelo menos 2 procedimentos registrados (GROUP BY + HAVING + ORDER BY).
 -- -----------------------------------------------------------------------------
+SELECT cc.ID_Campanha,
+       cc.Periodo_Inicio,
+       cc.Periodo_Fim,
+       cc.Meta_Atendimentos,
+       COUNT(pc.ID_Castracao) AS Total_Procedimentos
+FROM Campanha_Castracao cc
+JOIN Procedimento_Castracao pc ON pc.ID_Campanha = cc.ID_Campanha
+GROUP BY cc.ID_Campanha, cc.Periodo_Inicio, cc.Periodo_Fim, cc.Meta_Atendimentos
+HAVING COUNT(pc.ID_Castracao) >= 2
+ORDER BY Total_Procedimentos DESC;
 
 -- -----------------------------------------------------------------------------
--- [MARIA PAULA] Q18 - agregacao (ex.: numero de consultas por veterinario) -
--- GROUP BY + ORDER BY.
--- TODO (Maria Paula)
+-- [MARIA PAULA] Q18 - Quantidade de consultas realizadas por cada veterinario,
+-- ordenada do profissional com mais atendimentos para o com menos.
 -- -----------------------------------------------------------------------------
+SELECT v.Nome AS Veterinario,
+       v.CRMV,
+       COUNT(c.ID_Consulta) AS Total_Consultas
+FROM Veterinario v
+JOIN Consulta c ON c.ID_Veterinario = v.ID_Veterinario
+GROUP BY v.ID_Veterinario, v.Nome, v.CRMV
+ORDER BY Total_Consultas DESC, v.Nome;
+
 
 -- =============================================================================
 -- FIM DAS CONSULTAS
