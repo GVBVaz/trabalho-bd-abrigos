@@ -114,7 +114,7 @@ ORDER BY ad.Data_Aprovacao, an.ID_Animal;
 
 -- -----------------------------------------------------------------------------
 -- [LETICIA] Q07 - Lista os animais adotados no primeiro semestre de 2026, com o
--- abrigo de origem, data da adocao e os dias desde o resgate.
+-- abrigo de origem, o adotante, a data da adocao e os dias desde o resgate.
 -- -----------------------------------------------------------------------------
 SELECT an.ID_Animal,
        an.Especie,
