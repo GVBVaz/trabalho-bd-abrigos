@@ -76,19 +76,61 @@ WHERE d.Valor > 500.00
 ORDER BY d.Valor DESC;
 
 -- -----------------------------------------------------------------------------
--- [LETICIA] Q05 - basica com JOIN (ex.: animais com o abrigo onde estao).
--- TODO (Leticia)
+-- [LETICIA] Q05 - Animais aptos para adocao (status 'Disponivel' e sem adocao
+-- vinculada), com o abrigo e a cidade onde estao.
 -- -----------------------------------------------------------------------------
+SELECT an.ID_Animal,
+       an.Especie,
+       an.Raca,
+       an.Idade,
+       an.Porte,
+       an.Sexo,
+       ab.Nome AS Abrigo,
+       ab.Cidade,
+       ab.UF
+FROM Animal an
+JOIN Abrigo ab ON ab.ID_Abrigo = an.ID_Abrigo
+WHERE an.Status = 'Disponivel' AND an.ID_Adocao IS NULL
+ORDER BY ab.Nome, an.Especie, an.Idade;
 
 -- -----------------------------------------------------------------------------
--- [LETICIA] Q06 - basica com JOIN (ex.: adocoes aprovadas com dados do adotante).
--- TODO (Leticia)
+-- [LETICIA] Q06 - Adocoes aprovadas com os dados do adotante (nome, telefone e
+-- cidade) e o animal adotado (junta 3 tabelas).
 -- -----------------------------------------------------------------------------
+SELECT ad.ID_Adocao,
+       t.Nome AS Adotante,
+       t.Telefone_Principal,
+       t.Cidade,
+       t.UF,
+       an.ID_Animal,
+       an.Especie,
+       ad.Data_Aprovacao,
+       ad.Termo_Assinado
+FROM Adocao ad
+JOIN Adotante t ON t.ID_Adotante = ad.ID_Adotante
+JOIN Animal an ON an.ID_Adocao = ad.ID_Adocao
+WHERE ad.Status_Adocao = 'Aprovada'
+ORDER BY ad.Data_Aprovacao, an.ID_Animal;
 
 -- -----------------------------------------------------------------------------
--- [LETICIA] Q07 - basica com JOIN (ex.: animais ja adotados + data da adocao).
--- TODO (Leticia)
+-- [LETICIA] Q07 - Lista os animais adotados no primeiro semestre de 2026, com o
+-- abrigo de origem, o adotante, a data da adocao e os dias desde o resgate.
 -- -----------------------------------------------------------------------------
+SELECT an.ID_Animal,
+       an.Especie,
+       an.Raca,
+       ab.Nome AS Abrigo_Origem,
+       t.Nome AS Adotante,
+       an.Data_de_Resgate,
+       ad.Data_Aprovacao AS Data_Adocao,
+       ad.Data_Aprovacao - an.Data_de_Resgate AS Dias_Resgate_ate_Adocao
+FROM Animal an
+JOIN Adocao ad ON ad.ID_Adocao = an.ID_Adocao
+JOIN Adotante t ON t.ID_Adotante = ad.ID_Adotante
+JOIN Abrigo ab ON ab.ID_Abrigo = an.ID_Abrigo
+WHERE an.Status = 'Adotado'
+    AND ad.Data_Aprovacao BETWEEN '2026-01-01' AND '2026-06-30'
+ORDER BY ad.Data_Aprovacao;
 
 -- -----------------------------------------------------------------------------
 -- [MARIA PAULA] Q08 - Lista todas as consultas realizadas, mostrando a data,
@@ -159,10 +201,21 @@ GROUP BY a.ID_Abrigo, a.Nome, a.Cidade
 ORDER BY Total_Arrecadado DESC;
 
 -- -----------------------------------------------------------------------------
--- [LETICIA] Q12 - LEFT JOIN (ex.: todos os animais e sua adocao, inclusive os
--- que ainda nao foram adotados).
--- TODO (Leticia)
+-- [LETICIA] Q12 - Todos os animais com a situacao da adocao e o nome do
+-- adotante, INCLUSIVE os ainda nao adotados (aparecem com NULL).
+-- Usa LEFT JOIN para nao descartar animais sem adocao.
 -- -----------------------------------------------------------------------------
+SELECT an.ID_Animal,
+       an.Especie,
+       an.Raca,
+       an.Status AS Status_Animal,
+       ad.Status_Adocao,
+       ad.Data_Aprovacao,
+       t.Nome AS Adotante
+FROM Animal an
+LEFT JOIN Adocao ad ON ad.ID_Adocao = an.ID_Adocao
+LEFT JOIN Adotante t ON t.ID_Adotante = ad.ID_Adotante
+ORDER BY an.ID_Animal;
 
 -- -----------------------------------------------------------------------------
 -- [MARIA PAULA] Q13 - Lista todas as vacinas cadastradas e quantas vezes cada
@@ -199,16 +252,35 @@ HAVING SUM(d.Valor) > 1000.00
 ORDER BY Total_Arrecadado DESC;
 
 -- -----------------------------------------------------------------------------
--- [LETICIA] Q15 - agregacao (ex.: quantidade de animais por abrigo, do abrigo
--- mais cheio para o mais vazio) - GROUP BY + ORDER BY.
--- TODO (Leticia)
+-- [LETICIA] Q15 - Taxa de ocupacao de cada abrigo (animais 'Disponivel' ou
+-- 'Em tratamento' em relacao a capacidade), do mais cheio para o mais vazio.
+-- Usa COUNT + GROUP BY + ORDER BY, com junta de 2 tabelas.
 -- -----------------------------------------------------------------------------
+SELECT ab.Nome AS Abrigo,
+       ab.Cidade,
+       ab.Capacidade,
+       COUNT(an.ID_Animal) AS Animais_Abrigados,
+       ROUND(COUNT(an.ID_Animal) * 100.0 / ab.Capacidade, 2) AS Taxa_Ocupacao_Pct
+FROM Abrigo ab
+JOIN Animal an ON an.ID_Abrigo = ab.ID_Abrigo
+WHERE an.Status IN ('Disponivel', 'Em tratamento')
+GROUP BY ab.ID_Abrigo, ab.Nome, ab.Cidade, ab.Capacidade
+ORDER BY Taxa_Ocupacao_Pct DESC, ab.Nome;
 
 -- -----------------------------------------------------------------------------
--- [LETICIA] Q16 - agregacao (ex.: numero de adocoes por status) -
--- GROUP BY + ORDER BY.
--- TODO (Leticia)
+-- [LETICIA] Q16 - Quantidade de adocoes por status, com a primeira e a ultima
+-- solicitacao e o tempo medio ate a aprovacao (so existe para as aprovadas).
+-- Usa COUNT + MIN + MAX + AVG + GROUP BY + ORDER BY.
 -- -----------------------------------------------------------------------------
+SELECT ad.Status_Adocao AS Status,
+       COUNT(*) AS Total_Adocoes,
+       MIN(ad.Data_Solicitacao) AS Primeira_Solicitacao,
+       MAX(ad.Data_Solicitacao) AS Ultima_Solicitacao,
+       ROUND(AVG(ad.Data_Aprovacao - ad.Data_Solicitacao), 1)
+        AS Media_Dias_Ate_Aprovacao
+FROM Adocao ad
+GROUP BY ad.Status_Adocao
+ORDER BY Total_Adocoes DESC, ad.Status_Adocao;
 
 -- -----------------------------------------------------------------------------
 -- [MARIA PAULA] Q17 - Compara o total de procedimentos de castracao vinculados
