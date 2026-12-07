@@ -1,18 +1,11 @@
--- =============================================================================
 -- TRABALHO FINAL DE BANCO DE DADOS - 2026.2
 -- Sistema de gestao de abrigos e ONGs de protecao animal (ODS 15)
 --
 -- Arquivo 1 de 3: DDL (Data Definition Language)
 -- SGBD: PostgreSQL (PostgreSQL Global Development Group) / hospedado no Neon
 --
--- Integrantes:
---   Gabriel Vaz Baruel            - RA 176.323
---   Leticia Fonseca Pereira       - RA 176.561
---   Maria Paula M. Paschoalotto   - RA 178.497
---
 -- Convencao de nomes: identificadores sem acento e sem barra (ver README).
 -- Ordem de criacao: tabelas independentes primeiro, depois as dependentes de FK.
--- =============================================================================
 
 -- Executar num banco limpo. O bloco abaixo remove as tabelas se ja existirem,
 -- na ordem inversa das dependencias, para permitir reexecucao do script.
@@ -31,13 +24,8 @@ DROP TABLE IF EXISTS Voluntario              CASCADE;
 DROP TABLE IF EXISTS Abrigo                  CASCADE;
 
 
--- =============================================================================
 -- ETAPA 1 - TABELAS INDEPENDENTES (sem chaves estrangeiras)
--- =============================================================================
 
--- -----------------------------------------------------------------------------
--- [MODULO GABRIEL] Abrigo
--- -----------------------------------------------------------------------------
 CREATE TABLE Abrigo (
     ID_Abrigo     SERIAL       PRIMARY KEY,
     CNPJ          CHAR(14)     NOT NULL UNIQUE,
@@ -55,9 +43,6 @@ CREATE TABLE Abrigo (
     CONSTRAINT chk_abrigo_capacidade CHECK (Capacidade IS NULL OR Capacidade > 0)
 );
 
--- -----------------------------------------------------------------------------
--- [MODULO GABRIEL] Voluntario
--- -----------------------------------------------------------------------------
 CREATE TABLE Voluntario (
     ID_Voluntario   SERIAL       PRIMARY KEY,
     Nome            VARCHAR(120) NOT NULL,
@@ -65,9 +50,6 @@ CREATE TABLE Voluntario (
     Disponibilidade VARCHAR(40)
 );
 
--- -----------------------------------------------------------------------------
--- [MODULO LETICIA] Adotante
--- -----------------------------------------------------------------------------
 CREATE TABLE Adotante (
     ID_Adotante               SERIAL       PRIMARY KEY,
     Nome                      VARCHAR(120) NOT NULL,
@@ -86,27 +68,18 @@ CREATE TABLE Adotante (
     Complemento               VARCHAR(60)
 );
 
--- -----------------------------------------------------------------------------
--- [MODULO MARIA PAULA] Veterinario
--- -----------------------------------------------------------------------------
 CREATE TABLE Veterinario (
     ID_Veterinario SERIAL       PRIMARY KEY,
     Nome           VARCHAR(120) NOT NULL,
     CRMV           VARCHAR(20)  NOT NULL UNIQUE
 );
 
--- -----------------------------------------------------------------------------
--- [MODULO MARIA PAULA] Vacina
--- -----------------------------------------------------------------------------
 CREATE TABLE Vacina (
     ID_Vacina   SERIAL       PRIMARY KEY,
     Nome_Vacina VARCHAR(80)  NOT NULL,
     Tipo_Vacina VARCHAR(60)  NOT NULL
 );
 
--- -----------------------------------------------------------------------------
--- [MODULO MARIA PAULA] Campanha_Castracao
--- -----------------------------------------------------------------------------
 CREATE TABLE Campanha_Castracao (
     ID_Campanha        SERIAL       PRIMARY KEY,
     Periodo_Inicio     DATE         NOT NULL,
@@ -118,16 +91,10 @@ CREATE TABLE Campanha_Castracao (
 );
 
 
--- =============================================================================
 -- ETAPA 2 - TABELAS DEPENDENTES (com chaves estrangeiras)
 -- Ordem: Adocao -> Animal -> Presta_Servico, Doacao_Financeira, Consulta,
 --        Aplicacao_Vacina, Procedimento_Castracao
--- =============================================================================
 
--- -----------------------------------------------------------------------------
--- [MODULO LETICIA] Adocao
---   FK: ID_Adotante -> Adotante
--- -----------------------------------------------------------------------------
 CREATE TABLE Adocao (
     ID_Adocao        SERIAL       PRIMARY KEY,
     Data_Solicitacao DATE         NOT NULL,
@@ -141,11 +108,6 @@ CREATE TABLE Adocao (
         CHECK (Status_Adocao IN ('Pendente', 'Aprovada', 'Recusada', 'Cancelada'))
 );
 
--- -----------------------------------------------------------------------------
--- [MODULO LETICIA] Animal
---   FK: ID_Abrigo -> Abrigo (obrigatoria)
---   FK: ID_Adocao -> Adocao (anulavel: animal ainda disponivel nao tem adocao)
--- -----------------------------------------------------------------------------
 CREATE TABLE Animal (
     ID_Animal        SERIAL       PRIMARY KEY,
     Local_de_Resgate VARCHAR(120),
@@ -168,10 +130,6 @@ CREATE TABLE Animal (
         CHECK (Status IN ('Disponivel', 'Em tratamento', 'Adotado', 'Obito'))
 );
 
--- -----------------------------------------------------------------------------
--- [MODULO GABRIEL] Presta_Servico  (tabela associativa Voluntario x Abrigo)
---   PK composta; FKs para Voluntario e Abrigo
--- -----------------------------------------------------------------------------
 CREATE TABLE Presta_Servico (
     ID_Voluntario INTEGER NOT NULL,
     ID_Abrigo     INTEGER NOT NULL,
@@ -182,11 +140,6 @@ CREATE TABLE Presta_Servico (
         FOREIGN KEY (ID_Abrigo) REFERENCES Abrigo (ID_Abrigo)
 );
 
--- -----------------------------------------------------------------------------
--- [MODULO GABRIEL] Doacao_Financeira
---   FK: ID_Abrigo   -> Abrigo (obrigatoria: doacao sempre destinada a um abrigo)
---   FK: ID_Campanha -> Campanha_Castracao (anulavel: pode nao ter campanha)
--- -----------------------------------------------------------------------------
 CREATE TABLE Doacao_Financeira (
     ID_Doacao    SERIAL        PRIMARY KEY,
     Nome_Doador  VARCHAR(120)  NOT NULL,
@@ -202,11 +155,6 @@ CREATE TABLE Doacao_Financeira (
     CONSTRAINT chk_doacao_valor CHECK (Valor > 0)
 );
 
--- -----------------------------------------------------------------------------
--- [MODULO MARIA PAULA] Consulta
---   FK: ID_Animal      -> Animal
---   FK: ID_Veterinario -> Veterinario
--- -----------------------------------------------------------------------------
 CREATE TABLE Consulta (
     ID_Consulta             SERIAL  PRIMARY KEY,
     Data_Consulta           DATE    NOT NULL,
@@ -220,10 +168,6 @@ CREATE TABLE Consulta (
         FOREIGN KEY (ID_Veterinario) REFERENCES Veterinario (ID_Veterinario)
 );
 
--- -----------------------------------------------------------------------------
--- [MODULO MARIA PAULA] Aplicacao_Vacina (associativa Animal x Vacina)
---   PK composta; FKs para Animal e Vacina
--- -----------------------------------------------------------------------------
 CREATE TABLE Aplicacao_Vacina (
     ID_Animal        INTEGER NOT NULL,
     ID_Vacina        INTEGER NOT NULL,
@@ -236,12 +180,6 @@ CREATE TABLE Aplicacao_Vacina (
         FOREIGN KEY (ID_Vacina) REFERENCES Vacina (ID_Vacina)
 );
 
--- -----------------------------------------------------------------------------
--- [MODULO MARIA PAULA] Procedimento_Castracao
---   FK: ID_Animal      -> Animal
---   FK: ID_Veterinario -> Veterinario
---   FK: ID_Campanha    -> Campanha_Castracao (anulavel: castracao avulsa)
--- -----------------------------------------------------------------------------
 CREATE TABLE Procedimento_Castracao (
     ID_Castracao      SERIAL        PRIMARY KEY,
     Data_Procedimento DATE          NOT NULL,
@@ -261,7 +199,3 @@ CREATE TABLE Procedimento_Castracao (
         CHECK (Status IN ('Agendada', 'Realizada', 'Cancelada')),
     CONSTRAINT chk_castracao_peso CHECK (Peso_Pre_Cirurgico IS NULL OR Peso_Pre_Cirurgico > 0)
 );
-
--- =============================================================================
--- FIM DO SCHEMA
--- =============================================================================
