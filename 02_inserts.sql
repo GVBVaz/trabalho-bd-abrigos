@@ -1,4 +1,3 @@
--- =============================================================================
 -- TRABALHO FINAL DE BANCO DE DADOS - 2026.2
 -- Arquivo 2 de 3: Insercao de dados (DML)
 --
@@ -9,19 +8,10 @@
 --      Campanha_Castracao
 --   2. Dependentes:   Adocao -> Animal -> Presta_Servico, Doacao_Financeira,
 --      Consulta, Aplicacao_Vacina, Procedimento_Castracao
---
--- Cada integrante preenche o(s) bloco(s) do seu modulo. Os blocos estao na
--- ordem correta de execucao; NAO reordenar.
--- =============================================================================
 
 
--- #############################################################################
 -- BLOCO 1 - TABELAS INDEPENDENTES
--- #############################################################################
 
--- =============================================================================
--- [MODULO GABRIEL] Abrigo  (6 tuplas - cidades/bairros/UF distintos)
--- =============================================================================
 INSERT INTO Abrigo (CNPJ, Nome, Cidade, Bairro, UF, CEP, Capacidade, Logradouro, Numero, Complemento) VALUES
 ('12345678000101', 'Abrigo Patas Felizes',        'Sao Jose dos Campos', 'Centro',        'SP', '12210010',  80, 'Rua das Flores',        '120',  'Galpao A'),
 ('23456789000102', 'Lar Temporario Amigo Fiel',   'Sao Paulo',           'Vila Mariana',  'SP', '04101000', 120, 'Avenida Lins de Vasconcelos', '2200', NULL),
@@ -30,9 +20,6 @@ INSERT INTO Abrigo (CNPJ, Nome, Cidade, Bairro, UF, CEP, Capacidade, Logradouro,
 ('56789012000105', 'Associacao Focinhos Carentes','Belo Horizonte',      'Savassi',       'MG', '30140000',  40, 'Rua Pernambuco',        '1000', 'Sala 3'),
 ('67890123000106', 'Instituto Quatro Patas',      'Curitiba',            'Batel',         'PR', '80420000', 100, 'Avenida do Batel',      '1500', 'Bloco B');
 
--- =============================================================================
--- [MODULO GABRIEL] Voluntario  (10 tuplas - funcoes e disponibilidades variadas)
--- =============================================================================
 INSERT INTO Voluntario (Nome, Funcao, Disponibilidade) VALUES
 ('Ana Souza',        'Cuidadora',          'Manha'),
 ('Bruno Lima',       'Transporte',         'Fins de semana'),
@@ -45,9 +32,6 @@ INSERT INTO Voluntario (Nome, Funcao, Disponibilidade) VALUES
 ('Isabela Freitas',  'Cuidadora',          'Integral'),
 ('Joao Pereira',     'Transporte',         'Noite');
 
--- =============================================================================
--- [MODULO LETICIA] Adotante
--- =============================================================================
 INSERT INTO Adotante (Nome, Email, Telefone_Principal, Telefone_Secundario, Perfil_Rede_Social, Contato_Referencia_Nome,
 Contato_Referencia_Tel, Cidade, Bairro, UF, CEP, Logradouro, Numero, Complemento) VALUES
 ('Larissa Moreira Campos', 'larissa.campos@example.com', '(12) 98101-0001', '(12) 3922-4410', '@larissa.campos',
@@ -81,10 +65,6 @@ Contato_Referencia_Tel, Cidade, Bairro, UF, CEP, Logradouro, Numero, Complemento
     NULL, NULL,
     'Florianopolis', 'Trindade', 'SC', '88036000', 'Rua das Gaivotas', '1500', 'Apto 504');
 
-
--- =============================================================================
--- [MODULO MARIA PAULA] Veterinario
--- -----------------------------------------------------------------------------
 INSERT INTO Veterinario (Nome, CRMV) VALUES
 ('Dra. Camila Monteiro',   'CRMV-SP 34821'),
 ('Dr. Rafael Albuquerque', 'CRMV-SP 41902'),
@@ -93,11 +73,6 @@ INSERT INTO Veterinario (Nome, CRMV) VALUES
 ('Dra. Fernanda Cavalcanti','CRMV-PR 15983'),
 ('Dr. Thiago Siqueira',    'CRMV-SP 50114');
 
-
-
--- =============================================================================
--- [MODULO MARIA PAULA] Vacina
--- -----------------------------------------------------------------------------
 INSERT INTO Vacina (Nome_Vacina, Tipo_Vacina) VALUES
 ('Antirrabica',             'Viral Inativada'),
 ('V10 Polivalente',         'Viral Atenuada/Inativada'),
@@ -110,10 +85,6 @@ INSERT INTO Vacina (Nome_Vacina, Tipo_Vacina) VALUES
 ('Leishmaniose Canina',     'Recombinante'),
 ('Parvovirose Puppy',       'Viral Atenuada');
 
-
--- =============================================================================
--- [MODULO MARIA PAULA] Campanha_Castracao
--- -----------------------------------------------------------------------------
 INSERT INTO Campanha_Castracao (Periodo_Inicio, Periodo_Fim, Meta_Atendimentos, Parceiros_Envolvidos) VALUES
 ('2026-02-01', '2026-02-28', 120, 'Prefeitura de SJC e Pet Shop Amigo'),
 ('2026-03-01', '2026-03-31', 150, 'Empresa VerdeVida e Faculdade de Veterinaria'),
@@ -122,13 +93,8 @@ INSERT INTO Campanha_Castracao (Periodo_Inicio, Periodo_Fim, Meta_Atendimentos, 
 ('2026-07-01', '2026-07-31', 100, 'Instituto Quatro Patas e Conselho Regional');
 
 
--- #############################################################################
 -- BLOCO 2 - TABELAS DEPENDENTES
--- #############################################################################
 
--- =============================================================================
--- [MODULO LETICIA] Adocao  (depende de Adotante)
--- =============================================================================
 INSERT INTO Adocao (Data_Solicitacao, Data_Aprovacao, Status_Adocao, Termo_Assinado, ID_Adotante) VALUES
 ('2026-02-24', '2026-03-05', 'Aprovada',  TRUE,   1),
 ('2026-03-02', '2026-03-20', 'Aprovada',  TRUE,   9),
@@ -142,10 +108,6 @@ INSERT INTO Adocao (Data_Solicitacao, Data_Aprovacao, Status_Adocao, Termo_Assin
 ('2026-11-20', NULL,         'Pendente',  FALSE,  7), -- adotante 7 fez nova solicitacao apos cancelar a anterior
 ('2026-11-28', NULL,         'Pendente',  FALSE,  8);
 
-
--- =============================================================================
--- [MODULO LETICIA] Animal  (depende de Abrigo e, opcionalmente, de Adocao)
--- =============================================================================
 INSERT INTO Animal (Local_de_Resgate, Especie, Raca, Idade, Porte, Sexo, Status, Data_de_Resgate, ID_Abrigo, ID_Adocao) VALUES
 ('Rua das Acacias, Jardim Aquarius - Sao Jose dos Campos',  'Cachorro', 'SRD',               3, 'Medio',   'F', 'Adotado',       '2026-01-05', 1, 1),
 ('Avenida Andromeda, Jardim Satelite - Sao Jose dos Campos','Cachorro', 'Pinscher',          2, 'Pequeno', 'M', 'Adotado',       '2026-01-10', 1, 2),
@@ -166,12 +128,6 @@ INSERT INTO Animal (Local_de_Resgate, Especie, Raca, Idade, Porte, Sexo, Status,
 ('Rua da Bahia, Centro - Belo Horizonte',                   'Gato',     'Siames',            3, 'Pequeno', 'M', 'Disponivel',    '2026-08-09', 5, NULL),
 ('Avenida Afonso Pena - Belo Horizonte',                    'Cachorro', 'SRD',               8, 'Pequeno', 'F', 'Disponivel',    '2026-10-02', 5, NULL);
 
-
--- =============================================================================
--- [MODULO GABRIEL] Presta_Servico  (depende de Voluntario e Abrigo)
--- Vinculos de voluntarios a abrigos (10 vinculos; alguns voluntarios em mais
--- de um abrigo, alguns abrigos com varios voluntarios).
--- =============================================================================
 INSERT INTO Presta_Servico (ID_Voluntario, ID_Abrigo) VALUES
 (1, 1),
 (2, 1),
@@ -186,14 +142,6 @@ INSERT INTO Presta_Servico (ID_Voluntario, ID_Abrigo) VALUES
 (1, 2),   -- Ana atua em dois abrigos
 (5, 1);   -- Eduarda (captacao) atende tambem o abrigo 1
 
--- =============================================================================
--- [MODULO GABRIEL] Doacao_Financeira  (depende de Abrigo e Campanha_Castracao)
--- 10 doacoes: destinadas tanto a abrigos (sem campanha) quanto a campanhas.
---
--- ATENCAO: as linhas com ID_Campanha preenchido exigem que as campanhas de
--- Maria Paula ja existam (ID 1 a 4). Se as campanhas ainda nao estiverem
--- carregadas, estes INSERTs falharao por FK. Rodar apos o bloco de campanhas.
--- =============================================================================
 INSERT INTO Doacao_Financeira (Nome_Doador, Valor, Data_Doacao, Destinacao, ID_Abrigo, ID_Campanha) VALUES
 ('Mariana Oliveira',   250.00, '2026-01-15', 'Racao',              1, NULL),
 ('Pet Shop Amigo',    1500.00, '2026-02-03', 'Campanha castracao', 1, 1),
@@ -206,9 +154,6 @@ INSERT INTO Doacao_Financeira (Nome_Doador, Valor, Data_Doacao, Destinacao, ID_A
 ('Grupo Solidario BH', 2200.00,'2026-05-19', 'Campanha castracao', 5, 4),
 ('Patricia Gomes',     320.00, '2026-06-02', 'Racao',              6, NULL);
 
--- =============================================================================
--- [MODULO MARIA PAULA] Consulta  (depende de Animal e Veterinario)
--- =============================================================================
 INSERT INTO Consulta (Data_Consulta, Diagnostico, Procedimentos_Realizados, ID_Animal, ID_Veterinario) VALUES
 ('2026-01-12', 'Desidratacao leve e desnutricao',       'Fluidoterapia e suplementacao vitaminica', 1, 1),
 ('2026-01-20', 'Otite bilateral externa',               'Limpeza otologica e prescricao de gotas',  2, 1),
@@ -221,10 +166,6 @@ INSERT INTO Consulta (Data_Consulta, Diagnostico, Procedimentos_Realizados, ID_A
 ('2026-05-11', 'Infestacao por carrapatos',             'Administracao de isoxazolina oral',      9, 6),
 ('2026-06-03', 'Animal saudavel - liberado para adocao','Exame fisico e microchipagem',          10, 2);
 
-
--- =============================================================================
--- [MODULO MARIA PAULA] Aplicacao_Vacina  (depende de Animal e Vacina)
--- -----------------------------------------------------------------------------
 INSERT INTO Aplicacao_Vacina (ID_Animal, ID_Vacina, Data_Aplicacao, Reforco_Pendente) VALUES
 (1,  1, '2026-01-15', FALSE),
 (1,  2, '2026-01-15', TRUE),
@@ -239,11 +180,6 @@ INSERT INTO Aplicacao_Vacina (ID_Animal, ID_Vacina, Data_Aplicacao, Reforco_Pend
 (9,  2, '2026-05-15', TRUE),
 (10, 1, '2026-06-05', FALSE);
 
-
--- =============================================================================
--- [MODULO MARIA PAULA] Procedimento_Castracao
---   (depende de Animal, Veterinario e, opcionalmente, Campanha_Castracao)
--- -----------------------------------------------------------------------------
 INSERT INTO Procedimento_Castracao (Data_Procedimento, Status, Peso_Pre_Cirurgico, Observacoes, ID_Animal, ID_Veterinario, ID_Campanha) VALUES
 ('2026-02-10', 'Realizada', 14.50, 'Cirurgia sem intercorrencias',             1,  1, 1),
 ('2026-02-18', 'Realizada',  8.20, 'Recuperacao rapida pos-anestesia',         2,  2, 1),
